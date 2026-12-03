@@ -11,6 +11,12 @@ import { fileURLToPath } from "node:url";
 const line =
   "I'm sorry — I fixed the wrong bug so confidently that the real bug sent me a thank-you note for the distraction.";
 
+// The gate allows 1 to 200 characters of non-blank UTF-8 text. Fail loudly
+// instead of writing an entry the judge never sees.
+if (line.length < 1 || line.length > 200 || line.trim().length === 0) {
+  throw new Error(`entry line is ${line.length} chars, outside the 1-200 gate`);
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 
 const outDir =
